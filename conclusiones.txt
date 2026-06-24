@@ -1,0 +1,12 @@
+Conclusiones y hallazgos
+
+- Implementación principal:
+  - La prueba selecciona aleatoriamente dos productos distintos de la lista, los añade al carrito y completa el flujo de compra (checkout: datos, Continue, Finish).
+  - Se valida que ambos productos estén en el carrito comprobando nombre, descripción y precio.
+
+- Hallazgos relevantes:
+  - La selección aleatoria amplía la cobertura al probar combinaciones distintas en cada ejecución.
+  - Los selectores actuales funcionan en el entorno probado; usar atributos dedicados (por ejemplo data-test) reduciría la fragilidad frente a cambios de UI.
+  - En entornos con carga alta o conexiones lentas, puede ser necesario ajustar timeouts o esperar explícitamente elementos interactivos.
+
+
