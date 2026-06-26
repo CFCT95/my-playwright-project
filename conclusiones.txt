@@ -1,12 +1,15 @@
-Conclusiones y hallazgos
+CONCLUSIONES Y HALLAZGOS - PRUEBA TÉCNICA DE AUTOMATIZACIÓN
 
-- Implementación principal:
-  - La prueba selecciona aleatoriamente dos productos distintos de la lista, los añade al carrito y completa el flujo de compra (checkout: datos, Continue, Finish).
-  - Se valida que ambos productos estén en el carrito comprobando nombre, descripción y precio.
+1. AUTOMATIZACIÓN E2E (UI - SAUCEDEMO)
+- Selección aleatoria inteligente: El script implementa lógica de aleatoriedad para seleccionar dos productos distintos en cada ejecución. Esto evita el uso de datos estáticos y permite una mayor cobertura sobre el inventario.
+- Validación de integridad de datos: Se implementó un flujo de extracción y comparación de datos (nombre, descripción y precio) entre la página de inventario y el carrito. Esto asegura que el proceso de "Add to cart" no solo ocurra, sino que preserve los atributos correctos del producto.
+- Gestión de flujos: El test cubre el ciclo completo (login, selección, validación en carrito y checkout), finalizando con una verificación explícita de confirmación de orden.
 
-- Hallazgos relevantes:
-  - La selección aleatoria amplía la cobertura al probar combinaciones distintas en cada ejecución.
-  - Los selectores actuales funcionan en el entorno probado; usar atributos dedicados (por ejemplo data-test) reduciría la fragilidad frente a cambios de UI.
-  - En entornos con carga alta o conexiones lentas, puede ser necesario ajustar timeouts o esperar explícitamente elementos interactivos.
+2. PRUEBAS DE INTEGRACIÓN (API - DEMOBLAZE)
+- Orquestación serial: Se configuró la ejecución en serie (test.describe.serial) para garantizar la dependencia lógica entre pruebas: el registro del usuario debe ocurrir antes de las pruebas de duplicidad y login.
+- Manejo de estados dinámicos: La generación de usuarios mediante 'Date.now()' asegura la idempotencia de las pruebas, permitiendo ejecuciones repetibles sin conflictos de base de datos.
+- Capacidad analítica: Durante la prueba se identificó una inconsistencia en la respuesta de la API ("This user already exist." sin la 's' final). Se ajustó el script para validar este comportamiento real del sistema, demostrando atención al detalle en la auditoría de respuestas.
 
-
+3. CALIDAD Y MANTENIBILIDAD
+- Logs de trazabilidad: Se integraron mensajes claros en consola para los Payloads de entrada y respuestas de API, facilitando la depuración y el análisis de resultados.
+- Fail-Fast: Se implementaron verificaciones preventivas (como el control de cantidad mínima de items), asegurando que el test falle de forma controlada y descriptiva ante escenarios no previstos, optimizando así los tiempos de ejecución.

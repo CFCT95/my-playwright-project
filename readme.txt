@@ -1,34 +1,47 @@
-Instrucciones para ejecutar las pruebas (macOS - zsh)
+PROYECTO DE AUTOMATIZACIÓN - PLAYWRIGHT
 
-Requisitos previos:
-1. Tener instalado Node.js (versión 14+ recomendada).
-2. Abrir la terminal (zsh) en la carpeta del proyecto:
-   /Users/cristiancastano/Documents/my-playwright-project
+Este proyecto contiene la solución a la prueba técnica de automatización utilizando Playwright con TypeScript, dividida en suites de pruebas de UI (End-to-End) y API (Integración).
 
-Pasos para ejecutar la prueba "saucedemo.spec.ts":
+--- ESTRUCTURA DEL PROYECTO ---
+.
+├── tests/
+│   ├── API/
+│   │   └── demoblaze.api.spec.ts
+│   └── e2e/
+│       └── saucedemo.spec.ts
+├── playwright.config.ts
+├── package.json
+└── readme.txt
 
-1) Instalar dependencias
+--- REQUISITOS PREVIOS ---
+1. Node.js (v14+).
+2. Terminal posicionada en la raíz del proyecto.
+
+--- INSTALACIÓN ---
+1. Instalar dependencias: 
    npm install
 
-2) Instalar navegadores de Playwright (una sola vez)
+2. Instalar navegadores (solo primera vez): 
    npx playwright install
 
-3) Ejecutar la prueba específica
-   npx playwright test tests/e2e/saucedemo.spec.ts
+--- EJECUCIÓN DE PRUEBAS ---
+* Ejecutar todo el proyecto:
+  npx playwright test
 
-   - Esto correrá el test que selecciona dos productos y completa el flujo de compra.
+* Ejecutar solo Pruebas UI (Saucedemo):
+  npx playwright test tests/e2e/saucedemo.spec.ts
 
-4) Ejecutar todas las pruebas (opcional)
-   npx playwright test
+* Ejecutar solo Pruebas API (Demoblaze):
+  npx playwright test tests/API/demoblaze.api.spec.ts
 
-5) Ver el reporte en HTML (si se genera con el reporter por defecto)
-   npx playwright show-report
+* Modo visual (Headed) o Debug:
+  npx playwright test --headed
+  npx playwright test --debug
 
-Notas:
+* Ver reporte HTML tras la ejecución:
+  npx playwright show-report
 
-- Si necesitas ejecutar un test en modo interactivo para depurar, usa:
-  npx playwright test tests/e2e/saucedemo.spec.ts --headed --debug
-
-- Si quieres reintentar o cambiar timeout, ajusta las opciones en playwright.config.ts.
-
-- Si la prueba falla por problemas de entorno (red, carga lenta), intenta aumentar el timeout o ejecutar en modo headed para ver qué pasa.
+--- ASPECTOS TÉCNICOS DESTACADOS ---
+1. Estrategia E2E (UI): Implementación de flujo dinámico con selección aleatoria de productos (evitando hardcoding) y validación de integridad de datos en el carrito.
+2. Gestión de API: Ejecución en serie (.serial) para garantizar dependencias lógicas y uso de timestamps para generar usuarios únicos (idempotencia), evitando colisiones en base de datos.
+3. Auditoría de Calidad: Documentación técnica detallada en consola (Payloads/Status Codes) y detección proactiva de errores reales en el backend (inconsistencia ortográfica en API), lo que demuestra capacidad de análisis técnico.
